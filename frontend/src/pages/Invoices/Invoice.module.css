@@ -1,0 +1,343 @@
+/* =================================================== */
+/* === Invoice List Page Styles === */
+/* =================================================== */
+
+/* ---- Page Header Styling ---- */
+.pageHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  flex-wrap: wrap; /* Allow items to wrap on smaller screens */
+  gap: 16px; /* Adds spacing between items when they wrap */
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 16px; /* Space between search and button */
+  flex-wrap: wrap; /* Allow actions to wrap as well */
+}
+
+/* ---- Table Styling ---- */
+/* Making the table blend with the glassmorphism background */
+.invoiceTable :global(.ant-table) {
+  background: transparent !important;
+}
+
+/* Style table header */
+.invoiceTable :global(.ant-table-thead > tr > th) {
+  background: transparent !important;
+  border-bottom: 1px solid var(--sider-border) !important;
+}
+
+/* Style table body rows */
+.invoiceTable :global(.ant-table-tbody > tr > td) {
+  border-bottom: 1px solid var(--sider-border) !important;
+}
+
+/* Remove the outer table border to make it look seamless */
+.invoiceTable :global(.ant-table-wrapper) {
+  border: none;
+}
+
+
+/* =================================================== */
+/* === Create/Edit Invoice Page Styles === */
+/* =================================================== */
+
+/* ---- General Form Styling ---- */
+.formCard {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.formCard :global(.ant-card-head) {
+  border-bottom: 1px solid var(--sider-border) !important;
+}
+
+.formCard :global(.ant-divider-horizontal) {
+  border-top: 1px solid var(--sider-border);
+}
+
+/* ---- Item Card Styling ---- */
+.itemCard {
+  background: rgba(0, 0, 0, 0.1) !important; /* Slightly different background to stand out */
+  border: 1px solid var(--sider-border) !important;
+  position: relative;
+  padding-top: 1rem !important; /* Extra padding for the remove button */
+}
+
+.itemRow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.removeItemButton {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  font-size: 1.2em;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.removeItemButton:hover {
+  transform: scale(1.2);
+}
+
+/* --- Summary and Actions --- */
+.summaryRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.actionButtons {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
+
+
+/* =================================================== */
+/* === Mobile Responsiveness (for both pages) === */
+/* =================================================== */
+@media (max-width: 768px) {
+  /* -- Invoice List Page -- */
+  .pageHeader {
+    flex-direction: column; /* Stack title and actions vertically */
+    align-items: flex-start; /* Align to the left */
+  }
+
+  .headerActions {
+    width: 100%; /* Make actions take full width */
+    flex-direction: column; /* Stack search and button */
+    align-items: stretch; /* Stretch items to fill width */
+  }
+  
+  .headerActions :global(.ant-input-search) {
+     width: 100% !important; /* Ensure search bar takes full width */
+  }
+
+  /* --- Mobile Table-to-Card Transformation --- */
+  .invoiceTable :global(.ant-table-thead) {
+    display: none;
+  }
+  .invoiceTable :global(.ant-table-tbody > tr) {
+    display: block;
+    margin-bottom: 1rem;
+    border: 1px solid var(--sider-border);
+    border-radius: 8px;
+    padding: 0.5rem;
+  }
+  .invoiceTable :global(.ant-table-tbody > tr > td) {
+    display: block;
+    width: 100%;
+    text-align: right; /* Align data to the right */
+    border-bottom: 1px dotted var(--sider-border);
+    padding: 10px;
+    position: relative;
+  }
+  .invoiceTable :global(.ant-table-tbody > tr > td:last-child) {
+    border-bottom: none;
+  }
+  .invoiceTable :global(.ant-table-tbody > tr > td::before) {
+    content: ''; /* Placeholder */
+    position: absolute;
+    left: 10px;
+    font-weight: 600;
+    text-align: left;
+    color: var(--logo-title-color); /* Use a theme-aware color */
+  }
+  .invoiceTable :global(td:nth-of-type(1)::before) { content: "Invoice #:"; }
+  .invoiceTable :global(td:nth-of-type(2)::before) { content: "Customer:"; }
+  .invoiceTable :global(td:nth-of-type(3)::before) { content: "Date:"; }
+  .invoiceTable :global(td:nth-of-type(4)::before) { content: "Amount:"; }
+  .invoiceTable :global(td:nth-of-type(5)::before) { content: "Payment:"; }
+  .invoiceTable :global(td:nth-of-type(6)) {
+    text-align: center;
+    padding-top: 15px;
+  }
+  .invoiceTable :global(td:nth-of-type(6)::before) {
+    display: none;
+  }
+
+  /* -- Create/Edit Invoice Page -- */
+  .itemRow {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .actionButtons {
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  .actionButtons > :global(.ant-btn) {
+    width: 100%;
+  }
+}
+
+/* ============================================== */
+/* === Create/Edit Invoice Page Stylesheet === */
+/* ============================================== */
+
+/* Main page wrapper for consistent padding */
+.pageWrapper {
+  padding: 24px;
+}
+
+/* Style for the card containing the individual line items */
+.itemCard {
+  background-color: #fafafa;
+  border: 1px solid #f0f0f0;
+  padding: 16px;
+  border-radius: 8px; /* Use Antd's default radius */
+}
+
+/* The remove item button in the top right of an item card */
+.removeItemButton {
+  color: #ff4d4f; /* Antd's danger color */
+  font-size: 16px;
+  cursor: pointer;
+  transition: color 0.3s, transform 0.3s;
+}
+
+.removeItemButton:hover {
+  color: #cf1322; /* A darker danger color */
+  transform: scale(1.2);
+}
+
+/* The summary card on the right-hand side */
+.summaryCard {
+  /* This makes the summary stick to the top when scrolling */
+  position: sticky;
+  top: 24px; 
+}
+
+/* Container for the calculated tax details */
+.taxDetailsContainer {
+  margin-top: -8px;
+  margin-bottom: 16px;
+}
+
+/* A single row in the summary section (e.g., Subtotal, Tax) */
+.summaryRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+/* Container for the main action buttons (Save, Reset) */
+.actionButtons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* On larger screens, place action buttons side-by-side */
+@media (min-width: 992px) {
+  .actionButtons {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+  .actionButtons > button {
+    /* Give the primary button more width */
+    flex-grow: 1;
+  }
+  .actionButtons > button:last-child {
+    flex-grow: 0;
+  }
+}
+
+/* =================================================== */
+/* === Mobile Responsiveness for Create/Edit Page === */
+/* =================================================== */
+
+@media (max-width: 768px) {
+  .pageWrapper {
+    padding: 12px;
+  }
+  
+  /* In the item card, give the "remove" button its own row on mobile */
+  .removeItemButton {
+    margin-top: 12px;
+  }
+}
+
+
+/* ============================================== */
+/* === Create/Edit Invoice Page Stylesheet === */
+/* ============================================== */
+
+.pageWrapper {
+  padding: 24px;
+}
+
+.itemCard {
+  background-color: #fafafa;
+  border: 1px solid #f0f0f0;
+  padding: 16px;
+  border-radius: 8px;
+}
+
+.removeItemButton {
+  color: #ff4d4f;
+  font-size: 16px;
+  cursor: pointer;
+  transition: color 0.3s, transform 0.3s;
+}
+
+.removeItemButton:hover {
+  color: #cf1322;
+  transform: scale(1.2);
+}
+
+.summaryCard {
+  position: sticky;
+  top: 24px; 
+}
+
+.taxDetailsContainer {
+  margin-top: -8px;
+  margin-bottom: 16px;
+}
+
+.summaryRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.actionButtons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+@media (min-width: 992px) {
+  .actionButtons {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 768px) {
+  .pageWrapper {
+    padding: 12px;
+  }
+  
+  .removeItemButton {
+    margin-top: 12px;
+  }
+}
+

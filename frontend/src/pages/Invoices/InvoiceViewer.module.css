@@ -1,0 +1,67 @@
+/* src/components/InvoiceViewer.module.css */
+
+.viewerContainer {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background-color: #f0f2f5;
+}
+
+.pageHeader {
+    background-color: #fff;
+    border-bottom: 1px solid #f0f0f0;
+    flex-shrink: 0;
+}
+
+.pdfContainer {
+    flex-grow: 1;
+    padding: 16px;
+    overflow: auto;
+}
+
+.centerContainer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+
+.viewerContainer {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background-color: #f0f2f5;
+  overflow: hidden;
+}
+
+.pageHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 24px;
+  background-color: #ffffff;
+  border-bottom: 1px solid #f0f0f0;
+  flex-shrink: 0; /* Prevents the header from shrinking */
+}
+
+.pdfContainer {
+  flex-grow: 1; /* Allows the PDF area to fill remaining space */
+  padding: 24px;
+  overflow: auto; /* Allows scrolling within this container if content overflows */
+}
+
+.iframe {
+  width: 100%;
+  height: 100%;
+  border: 1px solid #d9d9d9;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.centerContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}

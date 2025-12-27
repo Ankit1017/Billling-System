@@ -1,0 +1,163 @@
+/* AppLayout.module.css */
+/* This file contains all styles for the main application layout, */
+/* including theming, responsiveness, and component-specific styling. */
+
+/* --- CSS Variables for Theming --- */
+/* We define two global themes using CSS variables. This makes it easy */
+/* to switch between light and dark mode just by changing a class on the root layout. */
+:global(.lightTheme) {
+  --layout-bg: linear-gradient(135deg, #f5f7fa 0%, #eef2f7 100%);
+  --sider-bg: rgba(255, 255, 255, 0.7);
+  --sider-border: rgba(0, 0, 0, 0.08);
+  --header-bg: rgba(255, 255, 255, 0.6);
+  --content-wrapper-bg: rgba(255, 255, 255, 0.9);
+  --logo-title-color: #0d1117;
+  --header-icon-color: #5a6474;
+  --header-icon-hover-color: #0d1117;
+  --menu-selected-bg: rgba(22, 119, 255, 0.15);
+}
+
+:global(.darkTheme) {
+  --layout-bg: linear-gradient(135deg, #0d1117 0%, #161b22 100%);
+  --sider-bg: rgba(20, 30, 48, 0.75);
+  --sider-border: rgba(255, 255, 255, 0.1);
+  --header-bg: rgba(20, 30, 48, 0.6);
+  --content-wrapper-bg: rgba(22, 27, 34, 0.8);
+  --logo-title-color: white;
+  --header-icon-color: #a6b0c3;
+  --header-icon-hover-color: #ffffff;
+  --menu-selected-bg: rgba(22, 119, 255, 0.2);
+}
+
+/* --- Base Layout --- */
+.appLayout {
+  background: var(--layout-bg);
+  transition: background 0.3s ease;
+  min-height: 100vh;
+}
+
+/* --- Sider & Glassmorphism Effect --- */
+.sider {
+  /* The glassmorphism effect is created using a semi-transparent background and a backdrop-filter blur. */
+  background: var(--sider-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px); /* For Safari support */
+  border-right: 1px solid var(--sider-border);
+  transition: background 0.3s ease, border-color 0.3s ease, width 0.2s ease;
+}
+
+.logoContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px;
+  height: 64px; /* Matches header height */
+  transition: all 0.3s ease;
+}
+
+.logoIcon {
+  font-size: 28px;
+  color: #1677ff; /* Ant Design primary color */
+  transition: all 0.3s ease;
+}
+
+.logoTitle {
+  color: var(--logo-title-color);
+  margin: 0 !important;
+  font-weight: 600;
+  white-space: nowrap; /* Prevents text wrapping during collapse animation */
+  opacity: 1;
+  transition: opacity 0.3s ease, color 0.3s ease;
+}
+
+/* Hide the title when the sider is collapsed */
+.siderCollapsed .logoTitle {
+  opacity: 0;
+  width: 0;
+}
+
+/* --- Menu Styling --- */
+.menu {
+  background: transparent !important; /* Make menu transparent to show sider's glass effect */
+  border: none !important;
+}
+
+/* :global is used to override Ant Design's default component styles */
+.menu :global(.ant-menu-item-selected) {
+  background-color: var(--menu-selected-bg) !important;
+  border-right: 3px solid #1677ff; /* Active item indicator */
+}
+
+/* Remove Antd's default selected item ::after pseudo-element */
+.menu :global(.ant-menu-item-selected)::after {
+  border-right: none !important;
+}
+
+/* --- Header Styling --- */
+.header {
+  background: var(--header-bg) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 0 24px !important;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background 0.3s ease;
+  height: 64px;
+}
+
+.headerLeft {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.headerRight {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.headerIcon {
+  font-size: 18px;
+  color: var(--header-icon-color);
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.headerIcon:hover {
+  color: var(--header-icon-hover-color);
+}
+
+/* --- Content Area Styling --- */
+.content {
+  background: transparent !important;
+  padding: 24px !important;
+  overflow: auto; /* Ensure content scrolls if it overflows */
+}
+
+.contentWrapper {
+  background: var(--content-wrapper-bg);
+  padding: 24px;
+  border-radius: 12px;
+  transition: background 0.3s ease;
+  width: 100%;
+  max-width: 1600px; /* Optional: Constrain max content width */
+  margin: 0 auto; /* Center the content wrapper */
+  min-height: calc(100vh - 64px - 48px); /* Full height minus header and padding */
+}
+
+/* --- Mobile Responsiveness --- */
+@media (max-width: 768px) {
+  .header {
+    padding: 0 16px !important;
+  }
+  .content {
+    padding: 16px !important;
+  }
+  .contentWrapper {
+    padding: 16px;
+    min-height: calc(100vh - 64px - 32px); /* Adjust for smaller padding */
+  }
+}

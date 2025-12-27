@@ -1,0 +1,30 @@
+/* ---- Dashboard Card Styling ---- */
+.dashboardCard {
+  /* Make cards transparent to let the layout's background show through */
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Style for the card titles to match the theme */
+.dashboardCard :global(.ant-card-head) {
+  border-bottom: 1px solid var(--sider-border) !important; /* Use variable from AppLayout.module.css */
+}
+.dashboardCard:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Override chart.js legend/axis text color which can sometimes be missed */
+.chartContainer canvas {
+  width: 100% !important;
+  height: auto !important;
+}
+
+/* Container to ensure charts are responsive and fit within their card padding. */
+.chartContainer {
+  /* You can set a fixed height or min-height if you want all charts to be the same size */
+  min-height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

@@ -1,0 +1,51 @@
+/* General Styling */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+/* Menu View */
+.menuCard {
+  max-width: 500px;
+  margin: 2rem auto;
+  text-align: center;
+}
+
+.menuItem {
+  padding: 12px 20px;
+  border: 1px solid #d9d9d9;
+  border-radius: 6px;
+  margin-bottom: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  font-size: 16px;
+}
+
+.menuItem:hover {
+  border-color: #40a9ff;
+  color: #40a9ff;
+}
+
+.menuItem.active {
+  background-color: #e6f7ff;
+  border-color: #1890ff;
+  color: #1890ff;
+  font-weight: 600;
+  box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2);
+}
+
+/* List View */
+.tableRow {
+  cursor: pointer;
+}
+
+.activeRow > td {
+  background-color: #e6f7ff !important;
+}
+
+.activeInput {
+    border-color: #1890ff;
+    box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2);
+}

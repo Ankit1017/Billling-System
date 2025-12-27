@@ -1,0 +1,100 @@
+/* Define a color palette for easy customization */
+:root {
+  --background-color: #ffffff;
+  --container-bg: #f7f9fc;
+  --text-color: #333;
+  --text-light: #666;
+  --accent-color: #007bff;
+  --accent-light: #e6f3ff;
+  --border-color: #e0e0e0;
+  --shadow-color: rgba(0, 0, 0, 0.08);
+}
+
+/* --- Main Container --- */
+.menu-container {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--background-color);
+  max-width: 320px;
+  margin: 2rem auto;
+  padding: 0.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px var(--shadow-color);
+  border: 1px solid var(--border-color);
+}
+
+.menu-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--text-color);
+  padding: 0.5rem 0.5rem 1rem;
+  margin: 0;
+  text-align: center;
+}
+
+/* --- Menu List --- */
+.menu-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem; /* Space between items */
+}
+
+/* --- Menu Item --- */
+.menu-item {
+  display: flex;
+  align-items: center;
+  padding: 0.8rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  outline: none; /* We will style the focus state ourselves */
+  border-left: 3px solid transparent; /* Placeholder for active state border */
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+/* --- Item Content (Icon & Label) --- */
+.menu-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  color: var(--text-light);
+  margin-right: 1rem;
+  transition: color 0.2s ease;
+}
+
+.menu-label {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-color);
+  transition: color 0.2s ease;
+}
+
+/* --- States (Hover, Focus, Active) --- */
+
+/* Hover state for mouse users */
+.menu-item:not(.active):hover {
+  background-color: var(--container-bg);
+}
+
+/* Active (selected) state */
+.menu-item.active {
+  background-color: var(--accent-light);
+  border-left-color: var(--accent-color);
+}
+
+.menu-item.active .menu-icon {
+  color: var(--accent-color);
+}
+
+.menu-item.active .menu-label {
+  color: var(--accent-color);
+  font-weight: 600;
+}
+
+/* Focus state for keyboard accessibility */
+/* This ensures a visible outline when tabbing or using arrow keys */
+.menu-item:focus-visible {
+  box-shadow: 0 0 0 2px var(--accent-color);
+}
